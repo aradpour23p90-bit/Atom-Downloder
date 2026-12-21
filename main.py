@@ -291,6 +291,12 @@ async def text_handler(message: Message):
     uid = message.from_user.id
     add_user(message.from_user)
     text = message.text.strip()
+    if text == "✖️ لغو عملیات":
+        admin_input.pop(uid, None)
+        task = active_tasks.get(uid)
+        if task and task is not asyncio.current_task():
+            task.cancel()
+        await message.answer(tr(uid, "cancelled"), reply_markup=main_keyboard(uid)); return
     if is_admin(uid) and message.chat.type == ChatType.PRIVATE and uid in admin_input:
         mode = admin_input.pop(uid)
         if mode == "join":
